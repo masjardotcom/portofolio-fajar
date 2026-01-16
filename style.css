@@ -1,0 +1,142 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    /* Background Biru Gelap sesuai gambar lo */
+    background-color: #050510; 
+    
+    /* Grid Animasi Biru */
+    background-image: 
+        linear-gradient(rgba(0, 100, 255, 0.2) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 100, 255, 0.2) 1px, transparent 1px);
+    background-size: 40px 40px;
+    
+    /* Biar background ngikutin panjang konten ke bawah */
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    /* Animasi Jalan Pelan */
+    animation: moveGrid 20s linear infinite;
+}
+
+@keyframes moveGrid {
+    from { background-position: 0 0; }
+    to { background-position: 0 1000px; }
+}
+/* Biar Card lo gak transparan banget dan enak dibaca */
+.card {
+    background: rgba(15, 15, 30, 0.9); 
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 100, 255, 0.3);
+    padding: 25px;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    margin: 20px auto;
+}
+
+/* 1. Pastikan Container utama gak punya lebar kaku */
+.container {
+    width: 100%;
+    max-width: 600px; /* Batas maksimal biar gak terlalu lebar di PC */
+    margin: 0 auto;   /* INI KUNCINYA: Atas-bawah 0, Kiri-kanan AUTO buat nengahin */
+    padding: 20px;    /* Kasih ruang biar gak nempel tembok HP */
+    box-sizing: border-box; /* Biar padding gak nambah lebar total */
+}
+
+/* 2. Pastikan Card juga fleksibel */
+.card {
+    width: 100%;      /* Biar dia ngikutin lebar container */
+    max-width: 100%;  /* Biar gak meluber */
+    margin-left: auto;
+    margin-right: auto;
+    box-sizing: border-box;
+}
+
+/* 3. Cek Gambar Galeri lo juga */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Tetep 2 kolom */
+    gap: 10px;
+    width: 100%;
+}
+
+h2 { color: #00ff88; font-size: 1.2rem; }
+
+ul { line-height: 1.8; }
+
+li { margin-bottom: 10px; }
+
+.cta-button {
+    margin-top: 30px;
+    padding: 15px 30px;
+    background-color: #00ff88;
+    color: #000;
+    border: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #00cc6e;
+    transform: scale(1.05);
+}.produk-img {
+    width: 100%;            /* Biar lebarnya ngikutin kotak */
+    max-width: 300px;       /* Tapi jangan lebih dari 300px */
+    border-radius: 15px;    /* Biar sudutnya melengkung halus */
+    margin: 20px 0;         /* Kasih jarak atas bawah */
+    border: 2px solid #333; /* Kasih list tipis biar tegas */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5); /* Kasih bayangan dikit */
+}/* --- PENGATURAN GALERI FOTO --- */
+
+/* 1. Kotak besar galerinya */
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); /* Ini biar jadi 2 kolom (kiri-kanan) */
+    gap: 15px; /* Jarak antar foto biar gak nempel */
+    margin: 20px 0;
+}
+
+/* 2. Ukuran fotonya kita kunci di sini */
+.photo-grid img {
+    width: 100%;       /* Lebar ngikutin kotak kolom */
+    height: 150px;     /* Tinggi kita patok 150px biar seragam */
+    object-fit: cover; /* Biar foto otomatis kepotong rapi, gak gepeng/penyet */
+    border-radius: 12px; /* Biar ujungnya melengkung halus */
+    border: 2px solid #00ff88; /* Kasih list warna ijo neon biar nyambung */
+    transition: 0.3s;
+}
+
+/* 3. Efek pas lo sentuh fotonya */
+.photo-grid img:hover {
+    transform: scale(1.05); /* Foto agak nge-zoom dikit pas disentuh */
+    box-shadow: 0 0 15px rgba(0, 255, 136, 0.5);
+}
+/* 1. Nengahin Judul Nama paling atas */
+h1 {
+    text-align: center;
+    width: 100%;
+    margin-top: 20px;
+}
+
+/* 2. Nengahin Tagline (Digital Enthusiast) */
+.tagline {
+    text-align: center;
+    display: block;
+    width: 100%;
+}
+
+/* 3. Nengahin Tombol Let's Connect */
+.cta-button {
+    display: block;      /* Biar dia bisa pake margin auto */
+    margin: 20px auto;   /* Atas-bawah 20px, Kiri-kanan AUTO (nengahin) */
+    text-align: center;
+}
+h1, h2, p {
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+}
